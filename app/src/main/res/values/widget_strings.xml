@@ -1,0 +1,14 @@
+<resources>
+    <string name="widget_kanji_desc">Passive kanji card rotating on your schedule</string>
+    <string name="widget_vocab_desc">Daily Japanese word with reading and meaning</string>
+    <string name="widget_flashcard_desc">Reveal and rate flashcards right from home screen</string>
+    <string name="widget_progress_desc">Streak, due reviews, and daily goal progress</string>
+    <string name="widget_quote_desc">Reviewed Japanese proverb or study reflection</string>
+    <string name="widget_writing_desc">Jump straight into handwriting practice</string>
+    <string name="widget_kanji_label">Kotoba · Kanji</string>
+    <string name="widget_vocab_label">Kotoba · Vocabulary</string>
+    <string name="widget_flashcard_label">Kotoba · Flashcard</string>
+    <string name="widget_progress_label">Kotoba · Progress</string>
+    <string name="widget_quote_label">Kotoba · Daily Quote</string>
+    <string name="widget_writing_label">Kotoba · Write</string>
+</resources>

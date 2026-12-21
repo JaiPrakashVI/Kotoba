@@ -1,0 +1,9 @@
+# Kotoba — Implementation Plan
+
+1. **Foundation & Design System**: Configure Gradle dependencies (Room, DataStore, Navigation Compose, WorkManager), unique `applicationId`, bundled `Inter` and `Noto Sans JP` fonts, custom adaptive launcher icon, wabi-sabi Material 3 theme.
+2. **Dataset & Local Database**: Build Python preprocessing pipeline in `tools/dataset/`, bundle verified JLPT N5/N4/N3 kanji, vocabulary, kana, examples, quotes, similar pairs, and stroke vectors as JSON assets, implement Room entities, DAOs, migrations, and repository.
+3. **Domain Engines**: Implement injectable `TimeProvider`, `Sm2Scheduler`, `WidgetRotationEngine`, SVG stroke parser + geometric validator, `JapaneseTtsManager`, CSV import/export, and backup JSON serialization.
+4. **Native Widgets & Workers**: Implement all 6 `AppWidgetProvider`s with `home_screen|keyguard` categories, `RemoteViews` responsive layouts, theme palettes, interactive flashcard reveal/rate action receiver with duplicate-tap protection, and coordinated `WidgetRotationWorker`.
+5. **Core Learning Screens**: Implement Onboarding (with native widget pinning), Today dashboard, Flashcard session (8 modes, flip animation, undo, pause/resume), Library (search + filters), Kanji Detail (animated stroke order), Vocabulary Detail.
+6. **Practice, Quizzes, Progress & Settings**: Implement Handwriting Canvas (3 modes + strictness), Radical Builder, Similar Kanji Drill, Reading in Context, Vocabulary & Listening Quizzes, Kana Chart/Practice, Custom Decks + CSV, Progress analytics + heatmap, JLPT Study Plan, Widget Studio, Lock Screen Setup, Settings, Privacy & Licenses.
+7. **Verification & Documentation**: Write deterministic Robolectric/JUnit unit tests, run `compile_applet` and `:app:testDebugUnitTest`, fix any issues, and update `BUILD_STATUS.md`, `FEATURE_PARITY.md`, `DATA_SOURCES.md`, and `README.md`.

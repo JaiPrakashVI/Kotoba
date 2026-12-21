@@ -1,0 +1,48 @@
+{
+  "kanji_total": 612,
+  "kanji_by_level": {
+    "N5": 79,
+    "N4": 166,
+    "N3": 367,
+    "N2": 0,
+    "N1": 0
+  },
+  "vocab_total": 3526,
+  "vocab_by_level": {
+    "N5": 718,
+    "N4": 668,
+    "N3": 2140,
+    "N2": 0,
+    "N1": 0
+  },
+  "stroke_sets_total": 704,
+  "kanji_with_strokes": 612,
+  "checksums": {
+    "kanji-jouyou.json": {
+      "url": "https://raw.githubusercontent.com/davidluzgouveia/kanji-data/master/kanji-jouyou.json",
+      "sha256": "af98d524ab5abad0233e78451fae4780c573756952e59f3a4104d03c000661d7",
+      "bytes": 984796
+    },
+    "vocab_n5.csv": {
+      "url": "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/main/src/n5.csv",
+      "sha256": "f89abc86b391c4f2b551bbf8910b0de6cd600973b3a9f8d98347513921929ebe",
+      "bytes": 63965
+    },
+    "vocab_n4.csv": {
+      "url": "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/main/src/n4.csv",
+      "sha256": "0e835f40a8d2a1f191d7aa499076002756fa099b95634758376f43c73793e9f6",
+      "bytes": 49627
+    },
+    "vocab_n3.csv": {
+      "url": "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/main/src/n3.csv",
+      "sha256": "ba071571d344e60b0e1fd11cd2e98a6aaa04515361653ca45147129460531297",
+      "bytes": 167423
+    },
+    "kanjivg.zip": {
+      "url": "https://github.com/KanjiVG/kanjivg/releases/download/r20250816/kanjivg-20250816-all.zip",
+      "sha256": "9485959d64ac64da315e88c8dcd9209e7ec0eeaeec20121c760517d4d30f7cb9",
+      "bytes": 22569786
+    }
+  },
+  "disclaimer": "JLPT no longer publishes exhaustive official kanji/vocabulary lists. Level assignments are commonly accepted study classifications."
+}
