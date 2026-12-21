@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="washi_bg">#FFF8F5EF</color>
+    <color name="washi_bg">#FFFFFFFF</color>
     <color name="washi_surface">#FFFFFFFF</color>
     <color name="sumi_ink">#FF292923</color>
     <color name="stone_secondary">#FF77766D</color>

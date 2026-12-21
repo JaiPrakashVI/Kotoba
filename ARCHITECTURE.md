@@ -1,7 +1,7 @@
 # Kotoba — Architecture
 
 ## Overview
-Single-module native Android project (`namespace = "com.example"`, `applicationId = "com.aistudio.kotoba.jplrng"`) cleanly organized into feature and core packages:
+Single-module native Android project (`namespace = "com.kotoba.jlpt"`, `applicationId = "com.kotoba.jlpt"`) cleanly organized into feature and core packages:
 
 - `core/designsystem` — Wabi-sabi Material 3 theme, colors, bundled `Inter` & `Noto Sans JP` typography, spacing tokens, shared components.
 - `core/model` — Pure Kotlin immutable domain models, enums (JLPT levels, learning modes, ratings, widget themes/types/intervals/strategies).

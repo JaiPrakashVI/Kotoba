@@ -1,6 +1,0 @@
-{
-  "name": "Kotoba",
-  "description": "Offline-first native Japanese learning and JLPT N5-N3 flashcard app with spaced repetition, stroke-order handwriting practice, audio pronunciation, and native home-screen widgets.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

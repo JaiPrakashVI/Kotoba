@@ -2,9 +2,9 @@
 
 ## Current Milestone: Compiled & Unit-Tested (Real-Device Verification Pending)
 
-- **Build & Unit Tests**: Passed — `compile_applet` succeeded and `./gradlew :app:testDebugUnitTest` passed cleanly (SM-2 transitions, min ease 1.3, queue prioritization, streaks, study plan, widget rotation stability/clock-backward/strategies, duplicate-tap guard, handwriting geometry, CSV codec, backup JSON round-trip, romaji).
+- **Build & Unit Tests**: Passed — `./gradlew :app:assembleDebug` and `./gradlew :app:testDebugUnitTest` (SM-2 transitions, min ease 1.3, queue prioritization, streaks, study plan, widget rotation stability/clock-backward/strategies, duplicate-tap guard, handwriting geometry, CSV codec, backup JSON round-trip, romaji).
 
-- **Phase 1 (Foundation & Design System)**: Completed — unique `applicationId` (`com.aistudio.kotoba.jplrng`), wabi-sabi Material 3 theme, bundled offline `Inter` & `Noto Sans JP` fonts, custom adaptive hanko/book launcher icon.
+- **Phase 1 (Foundation & Design System)**: Completed — unique `applicationId` (`com.kotoba.jlpt`), wabi-sabi Material 3 theme, bundled offline `Inter` & `Noto Sans JP` fonts, custom adaptive hanko/book launcher icon.
 - **Phase 2 (Dataset & Database)**: Completed — `tools/dataset/prepare_dataset.py` generated and checksummed **612 kanji** (N5: 79, N4: 166, N3: 367), **3,526 vocabulary** (N5: 718, N4: 668, N3: 2,140), and **704 KanjiVG stroke sets** (100% kanji + 92 kana). Room schema separates curriculum from user progress.
 - **Phase 3 (Native Widget Suite & Rotation Engine)**: Completed — All 6 native `AppWidgetProvider`s (`RemoteViews`, `home_screen|keyguard`), `WidgetRotationEngine`, `WidgetActionReceiver` (Next/Reveal/Rate with duplicate-tap protection), single coordinated `WidgetRotationWorker`.
 - **Phase 4 (Core Learning System)**: Completed — Onboarding (with `requestPinAppWidget`), Today dashboard, Flashcard session (8 modes, flip animation, undo, pause/resume, SM-2 previews), Library (search + filters), Kanji Detail (animated stroke order), Vocab Detail.
