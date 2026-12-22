@@ -9,12 +9,12 @@
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose%20%2B%20M3-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![Offline First](https://img.shields.io/badge/Privacy-100%25%20Offline%20%7C%20No%20Tracking-1F2937)](#privacy--offline-guarantee)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Latest Release](https://img.shields.io/github/v/release/JaiPrakashVI/Kotoba---JLPT-companion-?label=Download%20APK&color=B84436)](https://github.com/JaiPrakashVI/Kotoba---JLPT-companion-/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/JaiPrakashVI/Kotoba---JLPT-companion-/total?label=Downloads&color=56735B)](https://github.com/JaiPrakashVI/Kotoba---JLPT-companion-/releases)
+[![Latest Release](https://img.shields.io/github/v/release/JaiPrakashVI/Kotoba?label=Download%20APK&color=B84436)](https://github.com/JaiPrakashVI/Kotoba/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/JaiPrakashVI/Kotoba/total?label=Downloads&color=56735B)](https://github.com/JaiPrakashVI/Kotoba/releases)
 
 <br />
 
-<a href="https://github.com/JaiPrakashVI/Kotoba---JLPT-companion-/releases/latest">
+<a href="https://github.com/JaiPrakashVI/Kotoba/releases/latest">
   <img src="https://img.shields.io/badge/Download%20APK-GitHub%20Releases-B84436?style=for-the-badge&logo=android&logoColor=white" alt="Download APK from GitHub Releases" />
 </a>
 &nbsp;
@@ -47,12 +47,12 @@ Kotoba uses an adaptive icon (`#F6EBE0` warm washi cream background with the ver
 
 ## Direct APK Download
 
-1. Go to [**Releases → Latest**](https://github.com/JaiPrakashVI/Kotoba---JLPT-companion-/releases/latest).
+1. Go to [**Releases → Latest**](https://github.com/JaiPrakashVI/Kotoba/releases/latest).
 2. Download **`Kotoba.apk`** (requires Android 7.0 / API 24 or newer).
 3. Open the downloaded file on your phone and allow **Install unknown apps** for your browser or file manager if prompted.
 4. Launch **Kotoba** and complete the quick onboarding (optional widget pinning included).
 
-> **Note:** Every push to `main` also builds a fresh installable APK artifact in the [**Actions**](https://github.com/JaiPrakashVI/Kotoba---JLPT-companion-/actions) tab.
+> **Note:** Every push to `main` also builds a fresh installable APK artifact in the [**Actions**](https://github.com/JaiPrakashVI/Kotoba/actions) tab.
 
 ---
 
@@ -149,8 +149,8 @@ See [`ARCHITECTURE.md`](ARCHITECTURE.md), [`PRODUCT_SPEC.md`](PRODUCT_SPEC.md), 
 ### Build & Test Commands
 ```bash
 # Clone the repository
-git clone https://github.com/JaiPrakashVI/Kotoba---JLPT-companion-.git
-cd Kotoba---JLPT-companion-
+git clone https://github.com/JaiPrakashVI/Kotoba.git
+cd Kotoba
 
 # Run JVM unit tests
 ./gradlew :app:testDebugUnitTest
