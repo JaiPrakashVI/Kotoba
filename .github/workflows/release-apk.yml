@@ -48,6 +48,9 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 --decode > kotoba-release.jks
             echo "RELEASE_SIGNED=true" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "::error::Missing KEYSTORE_BASE64 secret! Refusing to publish a release APK with a throwaway debug key (breaks in-place updates)."
+            exit 1
           else
             echo "RELEASE_SIGNED=false" >> "$GITHUB_ENV"
           fi
@@ -67,6 +70,9 @@ jobs:
             ./gradlew :app:assembleDebug --no-daemon
             cp app/build/outputs/apk/debug/app-debug.apk Kotoba.apk
           fi
+          APK_SHA256=$(sha256sum Kotoba.apk | awk '{print $1}')
+          echo "APK_SHA256=$APK_SHA256" >> "$GITHUB_ENV"
+          echo "Built Kotoba.apk (SHA-256: $APK_SHA256)"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -87,11 +93,11 @@ jobs:
 
             Download **`Kotoba.apk`** below and install it directly on your Android device (Android 7.0+).
 
-            ### Highlights
-            - 100% offline-first (no account, no ads, no tracking, no internet permission)
-            - 612 JLPT N5–N3 kanji, 3,526 vocabulary entries, and 704 KanjiVG stroke-order sets
-            - 6 native Android home-screen widgets with lock-screen compatibility metadata
-            - Crisp white-themed Material 3 UI by default
+            > **Seamless Updates:** Signed with Kotoba's permanent release certificate so future updates install directly over existing installs **without losing your streaks, progress, or custom decks**.
+
+            ### Checksum
+            - **File:** `Kotoba.apk` (`com.kotoba.jlpt`)
+            - **SHA-256:** `${{ env.APK_SHA256 }}`
 
             ### Support
             Enjoying Kotoba? [Buy Me a Coffee](https://buymeacoffee.com/jaiprakashc) ☕

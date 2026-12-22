@@ -10,6 +10,7 @@
 [![Offline First](https://img.shields.io/badge/Privacy-100%25%20Offline%20%7C%20No%20Tracking-1F2937)](#privacy--offline-guarantee)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Latest Release](https://img.shields.io/github/v/release/JaiPrakashVI/Kotoba---JLPT-companion-?label=Download%20APK&color=B84436)](https://github.com/JaiPrakashVI/Kotoba---JLPT-companion-/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/JaiPrakashVI/Kotoba---JLPT-companion-/total?label=Downloads&color=56735B)](https://github.com/JaiPrakashVI/Kotoba---JLPT-companion-/releases)
 
 <br />
 
