@@ -26,13 +26,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Draw
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -120,7 +120,7 @@ fun MultipleChoiceQuizScreen(
                 if (isListening && q.audioText != null) {
                     KotobaPrimaryButton(
                         text = "Play Japanese Audio",
-                        icon = Icons.Rounded.VolumeUp,
+                        icon = Icons.AutoMirrored.Rounded.VolumeUp,
                         onClick = { onSpeak(q.audioText) },
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -141,7 +141,7 @@ fun MultipleChoiceQuizScreen(
                     if (q.audioText != null) {
                         Spacer(Modifier.height(8.dp))
                         IconButton(onClick = { onSpeak(q.audioText) }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                            Icon(Icons.Rounded.VolumeUp, contentDescription = "Pronounce")
+                            Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = "Pronounce")
                         }
                     }
                 }
@@ -287,7 +287,7 @@ fun KanaPracticeScreen(
                 IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back") }
                 Text("Hiragana & Katakana", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             }
-            TabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.background) {
+            PrimaryTabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.background) {
                 Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Hiragana (46)") })
                 Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Katakana (46)") })
             }

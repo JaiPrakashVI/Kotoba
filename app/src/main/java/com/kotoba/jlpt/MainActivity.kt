@@ -61,6 +61,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (viewModel.ttsAvailability.value != com.kotoba.jlpt.core.audio.TtsAvailability.Ready) {
+            viewModel.refreshTts()
+        }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         pendingDeepLink = extractDeepLink(intent)

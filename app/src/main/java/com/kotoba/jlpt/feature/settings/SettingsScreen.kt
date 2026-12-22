@@ -25,12 +25,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Policy
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Restore
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
@@ -76,7 +78,10 @@ fun SettingsScreen(
     onUpdateHints: (Boolean) -> Unit,
     onUpdateHaptics: (Boolean) -> Unit,
     onUpdateAudioSpeed: (Float) -> Unit,
+    onTestAudio: () -> Unit,
     onInstallTtsVoice: () -> Unit,
+    onOpenTtsSettings: () -> Unit,
+    onRefreshTts: () -> Unit,
     onUpdateReminders: (Boolean, Int, Int) -> Unit,
     onOpenWidgetStudio: () -> Unit,
     onOpenLockScreenSetup: () -> Unit,
@@ -278,14 +283,36 @@ fun SettingsScreen(
                         TtsAvailability.Initializing -> "Checking device speech engine…"
                         TtsAvailability.Ready -> "Japanese voice ready"
                         TtsAvailability.MissingJapaneseVoice -> "Japanese voice data is missing on this device."
-                        TtsAvailability.Unavailable -> "Text-to-speech engine unavailable."
+                        TtsAvailability.Unavailable -> "Text-to-speech engine unavailable. Check Android TTS settings."
                     }
-                    Text(ttsLabel, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    val statusColor = when (ttsAvailability) {
+                        TtsAvailability.Ready -> MaterialTheme.colorScheme.secondary
+                        TtsAvailability.Initializing -> MaterialTheme.colorScheme.onSurfaceVariant
+                        else -> MaterialTheme.colorScheme.primary
+                    }
+                    Text(ttsLabel, style = MaterialTheme.typography.bodySmall, color = statusColor)
                     Spacer(Modifier.height(6.dp))
                     Text("Speech speed: ${String.format("%.1fx", prefs.audioSpeed)}", style = MaterialTheme.typography.labelMedium)
                     Slider(value = prefs.audioSpeed, onValueChange = onUpdateAudioSpeed, valueRange = 0.6f..1.4f)
-                    if (ttsAvailability != TtsAvailability.Ready) {
-                        KotobaSecondaryButton("Install Japanese Voice", onClick = onInstallTtsVoice, icon = Icons.Rounded.VolumeUp, modifier = Modifier.fillMaxWidth())
+                    if (ttsAvailability == TtsAvailability.Ready) {
+                        KotobaSecondaryButton(
+                            "Test Audio (こんにちは)",
+                            onClick = onTestAudio,
+                            icon = Icons.AutoMirrored.Rounded.VolumeUp,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    } else {
+                        KotobaSecondaryButton(
+                            "Install Japanese Voice",
+                            onClick = onInstallTtsVoice,
+                            icon = Icons.AutoMirrored.Rounded.VolumeUp,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                            KotobaSecondaryButton("TTS Settings", onClick = onOpenTtsSettings, icon = Icons.Rounded.Settings, modifier = Modifier.weight(1f))
+                            KotobaSecondaryButton("Check Again", onClick = onRefreshTts, icon = Icons.Rounded.Refresh, modifier = Modifier.weight(1f))
+                        }
                     }
                 }
             }

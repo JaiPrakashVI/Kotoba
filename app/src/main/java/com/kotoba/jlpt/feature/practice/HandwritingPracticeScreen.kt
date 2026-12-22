@@ -31,7 +31,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -161,7 +161,7 @@ fun HandwritingPracticeScreen(
                     )
                 }
                 IconButton(onClick = { onSpeak(reading.ifBlank { character }) }) {
-                    Icon(Icons.Rounded.VolumeUp, contentDescription = "Pronounce")
+                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = "Pronounce")
                 }
             }
 

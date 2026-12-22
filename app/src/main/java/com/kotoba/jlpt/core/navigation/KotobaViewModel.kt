@@ -96,8 +96,14 @@ class KotobaViewModel(application: Application) : AndroidViewModel(application) 
     private val _levelCounts = MutableStateFlow<Map<String, Pair<Int, Int>>>(emptyMap())
     val levelCounts: StateFlow<Map<String, Pair<Int, Int>>> = _levelCounts.asStateFlow()
 
-    private val _snackbarMessage = MutableStateFlow<String?>(null)
-    val snackbarMessage: StateFlow<String?> = _snackbarMessage.asStateFlow()
+    data class SnackbarEvent(
+        val message: String,
+        val actionLabel: String? = null,
+        val onAction: (() -> Unit)? = null,
+    )
+
+    private val _snackbarEvent = MutableStateFlow<SnackbarEvent?>(null)
+    val snackbarEvent: StateFlow<SnackbarEvent?> = _snackbarEvent.asStateFlow()
 
     private val _flashcardState = MutableStateFlow<FlashcardSessionUiState?>(null)
     val flashcardState: StateFlow<FlashcardSessionUiState?> = _flashcardState.asStateFlow()
@@ -148,22 +154,34 @@ class KotobaViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun clearSnackbar() { _snackbarMessage.value = null }
-    fun showMessage(msg: String) { _snackbarMessage.value = msg }
+    fun clearSnackbar() { _snackbarEvent.value = null }
+    fun showMessage(msg: String) { _snackbarEvent.value = SnackbarEvent(msg) }
 
     fun speak(text: String) {
         tts.setSpeechRate(prefs.value.audioSpeed)
         val ok = tts.speak(text)
         if (!ok) {
-            _snackbarMessage.value = when (tts.availability.value) {
-                TtsAvailability.MissingJapaneseVoice -> "Japanese voice isn't installed yet. Tap Settings → Install Japanese Voice."
-                TtsAvailability.Initializing -> "Speech engine is still warming up…"
-                else -> "Japanese speech is unavailable on this device."
+            _snackbarEvent.value = when (tts.availability.value) {
+                TtsAvailability.MissingJapaneseVoice -> SnackbarEvent(
+                    message = "Japanese voice isn't installed yet.",
+                    actionLabel = "Install",
+                    onAction = { tts.openVoiceInstallSettings() },
+                )
+                TtsAvailability.Initializing -> SnackbarEvent(
+                    message = "Speech engine is still warming up. Try again in a moment.",
+                )
+                else -> SnackbarEvent(
+                    message = "Japanese speech is unavailable. Check your device TTS settings.",
+                    actionLabel = "Settings",
+                    onAction = { tts.openTtsSettings() },
+                )
             }
         }
     }
 
     fun openInstallTtsVoice() = tts.openVoiceInstallSettings()
+    fun openTtsSettings() = tts.openTtsSettings()
+    fun refreshTts() = tts.refreshAvailability()
 
     // --- Onboarding & preferences ---
     fun completeOnboarding(level: JlptLevel, focus: LearningGoalFocus, dailyGoal: Int) {
@@ -353,7 +371,9 @@ class KotobaViewModel(application: Application) : AndroidViewModel(application) 
             repo.pinKanjiToAllKanjiWidgets(kanjiId)
             KotobaWidgetUpdater.refreshAllWidgets(app, checkRotation = false)
             val count = KotobaWidgetUpdater.getAllActiveWidgetIds(app).size
-            _snackbarMessage.value = if (count > 0) "Updated active Kotoba widget(s)." else "Add a Kotoba widget to your home screen to display this kanji."
+            _snackbarEvent.value = SnackbarEvent(
+                if (count > 0) "Updated active Kotoba widget(s)." else "Add a Kotoba widget to your home screen to display this kanji."
+            )
         }
     }
 

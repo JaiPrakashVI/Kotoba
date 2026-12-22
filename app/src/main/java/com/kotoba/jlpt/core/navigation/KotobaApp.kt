@@ -128,14 +128,19 @@ fun KotobaApp(
     val levelCounts by viewModel.levelCounts.collectAsStateWithLifecycle()
     val ttsAvail by viewModel.ttsAvailability.collectAsStateWithLifecycle()
     val flashcardState by viewModel.flashcardState.collectAsStateWithLifecycle()
-    val snackbarMsg by viewModel.snackbarMessage.collectAsStateWithLifecycle()
+    val snackbarEvent by viewModel.snackbarEvent.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
-    LaunchedEffect(snackbarMsg) {
-        if (snackbarMsg != null) {
-            snackbarHostState.showSnackbar(snackbarMsg!!)
-            viewModel.clearSnackbar()
+    LaunchedEffect(snackbarEvent) {
+        val event = snackbarEvent ?: return@LaunchedEffect
+        val result = snackbarHostState.showSnackbar(
+            message = event.message,
+            actionLabel = event.actionLabel,
+        )
+        if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) {
+            event.onAction?.invoke()
         }
+        viewModel.clearSnackbar()
     }
 
     if (!prefs.onboardingComplete) {
@@ -244,6 +249,9 @@ fun KotobaApp(
                             onOpenVocab = { id -> navController.navigate("vocab/$id") },
                             onOpenWriting = { id -> navController.navigate("write/$id") },
                             onOpenWidgetStudio = { navController.navigate(Routes.WIDGET_STUDIO) },
+                            onOpenLibrary = { onNavigateTab(Routes.LIBRARY) },
+                            onOpenKana = { navController.navigate(Routes.KANA) },
+                            onOpenQuizzes = { onNavigateTab(Routes.PRACTICE) },
                             onSpeak = viewModel::speak,
                         )
                     }
@@ -257,6 +265,7 @@ fun KotobaApp(
                             reviewStates = reviewStateByCardId,
                             favoriteIds = favoriteIds,
                             showRomaji = prefs.showRomaji,
+                            targetLevel = prefs.targetLevel,
                             onOpenKanji = { id -> navController.navigate("kanji/$id") },
                             onOpenVocab = { id -> navController.navigate("vocab/$id") },
                             onOpenCustomDecks = { navController.navigate(Routes.CUSTOM_DECKS) },
@@ -307,7 +316,10 @@ fun KotobaApp(
                             onUpdateHints = viewModel::updateHints,
                             onUpdateHaptics = viewModel::updateHaptics,
                             onUpdateAudioSpeed = viewModel::updateAudioSpeed,
+                            onTestAudio = { viewModel.speak("こんにちは") },
                             onInstallTtsVoice = viewModel::openInstallTtsVoice,
+                            onOpenTtsSettings = viewModel::openTtsSettings,
+                            onRefreshTts = viewModel::refreshTts,
                             onUpdateReminders = viewModel::updateReminders,
                             onOpenWidgetStudio = { navController.navigate(Routes.WIDGET_STUDIO) },
                             onOpenLockScreenSetup = { navController.navigate(Routes.LOCK_SCREEN) },

@@ -20,7 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -74,7 +74,7 @@ fun VocabDetailScreen(
                 Text("Vocabulary Detail", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 if (vocab != null) {
                     IconButton(onClick = { onSpeak(vocab.word) }) {
-                        Icon(Icons.Rounded.VolumeUp, contentDescription = "Pronounce word")
+                        Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = "Pronounce word")
                     }
                     IconButton(onClick = onToggleFavorite) {
                         Icon(
@@ -122,7 +122,7 @@ fun VocabDetailScreen(
                         Spacer(Modifier.height(16.dp))
                         KotobaPrimaryButton(
                             text = "Listen Pronunciation",
-                            icon = Icons.Rounded.VolumeUp,
+                            icon = Icons.AutoMirrored.Rounded.VolumeUp,
                             onClick = { onSpeak(vocab.word) },
                             modifier = Modifier.fillMaxWidth(),
                         )

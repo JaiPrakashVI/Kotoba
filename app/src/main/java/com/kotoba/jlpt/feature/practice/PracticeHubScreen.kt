@@ -18,13 +18,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.AutoStories
-import androidx.compose.material.icons.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.Draw
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.Translate
@@ -139,7 +140,7 @@ fun PracticeHubScreen(
                     PracticeRowCard(
                         title = "Mixed Review",
                         subtitle = "Combined kanji and vocabulary session",
-                        icon = Icons.Rounded.MenuBook,
+                        icon = Icons.AutoMirrored.Rounded.MenuBook,
                     ) { onStartFlashcards(LearningMode.MIXED, selectedOrder) }
                 }
             }
@@ -206,13 +207,13 @@ fun PracticeHubScreen(
                     PracticeRowCard(
                         title = "Similar Kanji Drill",
                         subtitle = "Compare look-alike pairs like 日/目 and 土/士",
-                        icon = Icons.Rounded.CompareArrows,
+                        icon = Icons.AutoMirrored.Rounded.CompareArrows,
                         tag = "practice_similar_kanji",
                     ) { onOpenSimilarKanji() }
                     PracticeRowCard(
                         title = "Reading in Context",
                         subtitle = "Identify target kanji inside reviewed sentences",
-                        icon = Icons.Rounded.MenuBook,
+                        icon = Icons.AutoMirrored.Rounded.MenuBook,
                         tag = "practice_reading_context",
                     ) { onOpenReadingContext() }
                     PracticeRowCard(
@@ -256,6 +257,12 @@ private fun PracticeRowCard(
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            Icon(
+                Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
+            )
         }
     }
 }

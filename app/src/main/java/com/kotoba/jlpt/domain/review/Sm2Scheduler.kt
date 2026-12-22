@@ -74,20 +74,20 @@ object Sm2Scheduler {
                     ReviewRating.HARD -> 1
                     ReviewRating.GOOD -> 1
                     ReviewRating.EASY -> 4
-                    else -> 0
+                    ReviewRating.AGAIN -> 0
                 }
                 reps == 1 -> when (rating) {
                     ReviewRating.HARD -> 3
                     ReviewRating.GOOD -> 6
                     ReviewRating.EASY -> 10
-                    else -> 1
+                    ReviewRating.AGAIN -> 1
                 }
                 else -> {
                     val multiplier = when (rating) {
                         ReviewRating.HARD -> max(1.1f, ease * 0.8f)
                         ReviewRating.GOOD -> ease
                         ReviewRating.EASY -> ease * 1.3f
-                        else -> ease
+                        ReviewRating.AGAIN -> ease
                     }
                     max(previousInterval + 1, (previousInterval * multiplier).roundToInt())
                 }

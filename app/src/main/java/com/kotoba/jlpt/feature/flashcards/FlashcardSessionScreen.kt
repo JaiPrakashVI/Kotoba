@@ -30,7 +30,7 @@ import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -490,7 +490,7 @@ private fun FlashcardBack(
                     }
                     onSpeak(text)
                 }) {
-                    Icon(Icons.Rounded.VolumeUp, contentDescription = "Pronounce")
+                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = "Pronounce")
                 }
                 IconButton(onClick = onToggleFavorite) {
                     Icon(

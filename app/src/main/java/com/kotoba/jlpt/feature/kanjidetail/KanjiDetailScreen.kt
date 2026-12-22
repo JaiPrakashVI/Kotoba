@@ -29,7 +29,7 @@ import androidx.compose.material.icons.rounded.Draw
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -138,7 +138,7 @@ fun KanjiDetailScreen(
                         Icon(Icons.Rounded.Widgets, contentDescription = "Display on widget")
                     }
                     IconButton(onClick = { onSpeak(kanji.primaryReading.ifBlank { kanji.character }) }) {
-                        Icon(Icons.Rounded.VolumeUp, contentDescription = "Pronounce")
+                        Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = "Pronounce")
                     }
                     IconButton(onClick = onToggleFavorite, modifier = Modifier.testTag("kanji_favorite_btn")) {
                         Icon(
@@ -325,7 +325,7 @@ fun KanjiDetailScreen(
                                     Text(v.meanings.take(2).joinToString(", "), style = MaterialTheme.typography.bodyMedium)
                                 }
                                 IconButton(onClick = { onSpeak(v.word) }) {
-                                    Icon(Icons.Rounded.VolumeUp, contentDescription = "Pronounce word")
+                                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = "Pronounce word")
                                 }
                             }
                         }

@@ -18,11 +18,14 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Draw
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -79,6 +83,9 @@ fun TodayScreen(
     onOpenVocab: (String) -> Unit,
     onOpenWriting: (String) -> Unit,
     onOpenWidgetStudio: () -> Unit,
+    onOpenLibrary: () -> Unit,
+    onOpenKana: () -> Unit,
+    onOpenQuizzes: () -> Unit,
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -161,7 +168,7 @@ fun TodayScreen(
                                 modifier = Modifier.testTag("today_kanji_speak"),
                             ) {
                                 Icon(
-                                    Icons.Rounded.VolumeUp,
+                                    Icons.AutoMirrored.Rounded.VolumeUp,
                                     contentDescription = "Pronounce kanji",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -265,6 +272,42 @@ fun TodayScreen(
                 }
             }
 
+            // Quick Explore shortcuts for effortless discovery
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    QuickExploreTile(
+                        label = "Library",
+                        icon = Icons.AutoMirrored.Rounded.MenuBook,
+                        onClick = onOpenLibrary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    QuickExploreTile(
+                        label = "Kana",
+                        icon = Icons.Rounded.Translate,
+                        onClick = onOpenKana,
+                        modifier = Modifier.weight(1f),
+                    )
+                    QuickExploreTile(
+                        label = "Write",
+                        icon = Icons.Rounded.Draw,
+                        onClick = {
+                            val id = state.todayKanji?.id
+                            if (id != null) onOpenWriting(id) else onOpenLibrary()
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                    QuickExploreTile(
+                        label = "Quiz",
+                        icon = Icons.Rounded.Quiz,
+                        onClick = onOpenQuizzes,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+
             // Daily Goal card (with completed state)
             item {
                 WashiCard(contentPadding = 16.dp) {
@@ -346,7 +389,7 @@ fun TodayScreen(
                                 )
                             }
                             IconButton(onClick = { onSpeak(vocab.word) }) {
-                                Icon(Icons.Rounded.VolumeUp, contentDescription = "Pronounce word")
+                                Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = "Pronounce word")
                             }
                         }
                     }
@@ -448,6 +491,48 @@ fun TodayScreen(
             }
 
             item { Spacer(Modifier.height(8.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun QuickExploreTile(
+    label: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    WashiCard(
+        onClick = onClick,
+        contentPadding = 12.dp,
+        modifier = modifier,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = label,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

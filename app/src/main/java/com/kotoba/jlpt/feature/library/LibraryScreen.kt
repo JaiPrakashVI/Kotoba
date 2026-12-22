@@ -26,19 +26,19 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -87,6 +87,7 @@ fun LibraryScreen(
     reviewStates: Map<String, ReviewStateEntity>,
     favoriteIds: Set<String>,
     showRomaji: Boolean,
+    targetLevel: JlptLevel = JlptLevel.N5,
     onOpenKanji: (String) -> Unit,
     onOpenVocab: (String) -> Unit,
     onOpenCustomDecks: () -> Unit,
@@ -94,7 +95,7 @@ fun LibraryScreen(
     modifier: Modifier = Modifier,
 ) {
     var sectionTab by remember { mutableIntStateOf(0) } // 0=Kanji, 1=Vocab, 2=Decks
-    var selectedLevel by remember { mutableStateOf(JlptLevel.N5) }
+    var selectedLevel by remember(targetLevel) { mutableStateOf(targetLevel) }
     var searchQuery by remember { mutableStateOf("") }
     var selectedFilter by remember { mutableStateOf(LibraryFilter.ALL) }
     var maxStrokesFilter by remember { mutableStateOf<Int?>(null) }
@@ -207,13 +208,13 @@ fun LibraryScreen(
 
             Spacer(Modifier.height(10.dp))
 
-            TabRow(
+            PrimaryTabRow(
                 selectedTabIndex = sectionTab,
                 containerColor = MaterialTheme.colorScheme.background,
             ) {
-                Tab(selected = sectionTab == 0, onClick = { sectionTab = 0 }, text = { Text("Kanji") })
-                Tab(selected = sectionTab == 1, onClick = { sectionTab = 1 }, text = { Text("Vocabulary") })
-                Tab(selected = sectionTab == 2, onClick = { sectionTab = 2 }, text = { Text("Decks") })
+                Tab(selected = sectionTab == 0, onClick = { sectionTab = 0 }, text = { Text("Kanji (${allKanji.size})") })
+                Tab(selected = sectionTab == 1, onClick = { sectionTab = 1 }, text = { Text("Vocab (${allVocab.size})") })
+                Tab(selected = sectionTab == 2, onClick = { sectionTab = 2 }, text = { Text("Decks (${decks.size})") })
             }
 
             if (sectionTab < 2) {
@@ -358,7 +359,7 @@ fun LibraryScreen(
                                             )
                                         }
                                         IconButton(onClick = { onSpeak(vocab.word) }) {
-                                            Icon(Icons.Rounded.VolumeUp, contentDescription = "Pronounce")
+                                            Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = "Pronounce")
                                         }
                                     }
                                 }

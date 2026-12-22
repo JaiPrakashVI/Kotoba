@@ -4,6 +4,16 @@
     <!-- Optional permission requested only if user enables reminders or the lock-screen notification alternative -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Android 11+ (API 30+) package visibility so TextToSpeech can discover installed speech engines -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.tts.engine.INSTALL_TTS_DATA" />
+        </intent>
+    </queries>
+
     <application
         android:name=".KotobaApplication"
         android:allowBackup="true"

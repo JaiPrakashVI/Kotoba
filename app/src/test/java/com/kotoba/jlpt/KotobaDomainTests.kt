@@ -195,4 +195,13 @@ class KotobaDomainTests {
         assertEquals("gakkou", JapaneseTextUtils.kanaToRomaji("がっこう"))
         assertEquals("shinjuku", JapaneseTextUtils.kanaToRomaji("しんじゅく"))
     }
+
+    @Test
+    fun ttsSanitize_stripsOkuriganaAndAffixes() {
+        assertEquals("ひとつ", com.kotoba.jlpt.core.audio.JapaneseTtsManager.sanitizeForSpeech("ひと.つ"))
+        assertEquals("び", com.kotoba.jlpt.core.audio.JapaneseTtsManager.sanitizeForSpeech("-び"))
+        assertEquals("おきる", com.kotoba.jlpt.core.audio.JapaneseTtsManager.sanitizeForSpeech("お.きる"))
+        assertEquals("コーヒー", com.kotoba.jlpt.core.audio.JapaneseTtsManager.sanitizeForSpeech("コーヒー"))
+        assertEquals("ことば", com.kotoba.jlpt.core.audio.JapaneseTtsManager.sanitizeForSpeech("  こ・と・ば  "))
+    }
 }
